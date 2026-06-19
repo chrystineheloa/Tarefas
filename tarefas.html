@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+    <div class="container">
+        <h1>Minhas Tarefas</h1>
+
+        <!-- Input para adicionar -->
+        <div class="input-row">
+            <input
+                type="text"
+                v-model="novaTarefa"
+                @keyup.enter="adicionar"
+                placeholder="Digite uma tarefa..."
+            >
+            <button @click="adicionar">Adicionar</button>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros">
+            <button @click="filtroAtual = 'todas'" :class="{ ativo: filtroAtual === 'todas' }">Todas</button>
+            <button @click="filtroAtual = 'pendentes'" :class="{ ativo: filtroAtual === 'pendentes' }">Pendentes</button>
+            <button @click="filtroAtual = 'concluidas'" :class="{ ativo: filtroAtual === 'concluidas' }">Concluídas</button>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="stats">
+            <p>Total: <strong>{{ totalTarefas }}</strong></p>
+            <p>Concluídas: <strong>{{ tarefasConcluidas }}</strong></p>
+            <p>Pendentes: <strong>{{ tarefasPendentes }}</strong></p>
+        </div>
+
+        <!-- Botão Limpar Tudo -->
+        <button v-if="tarefas.length > 0" @click="limparTudo" class="btn-limpar">
+            Limpar Tudo
+        </button>
+
+        <!-- Lista de Tarefas -->
+        <ul>
+            <li v-if="tarefas.length === 0" class="empty">Nenhuma tarefa ainda. Digite uma acima para começar.</li>
+            <li v-for="tarefa in tarefasFiltradas" :key="tarefa.id" :class="{ concluida: tarefa.concluida }">
+                <label class="task-row">
+                    <input type="checkbox" v-model="tarefa.concluida" @change="salvarTarefas">
+                    <div v-if="tarefaEditando === tarefa.id" class="edit-input">
+                        <input v-model="textoEdicao" type="text">
+                        <button @click="salvarEdicao" class="btn-save">Salvar</button>
+                        <button @click="cancelarEdicao" class="btn-cancel">Cancelar</button>
+                    </div>
+                    <span v-else>{{ tarefa.texto }}</span>
+                </label>
+                <div class="task-actions">
+                    <button v-if="tarefaEditando !== tarefa.id" @click="editarTarefa(tarefa)" class="btn-edit">Editar</button>
+                    <button @click="deletar(tarefa.id)" class="btn-delete">Deletar</button>
+                </div>
+            </li>
+        </ul>
+    </div>
+        <!-- Aqui o Vue.js vai funcionar -->
+    </div>
+    
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+ </body>
+ </html>
+
+
+
